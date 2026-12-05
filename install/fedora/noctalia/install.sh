@@ -73,7 +73,7 @@ user = "greetd"
 EOF
 # c d /var/lib/noctalia-greeter 0750 greetd greetd -
   c sudo systemd-tmpfiles --create noctalia-greeter.conf
-  sudo tee -a /var/lib/noctalia-greeter/greeter.toml <<'EOF'
+  sudo tee /var/lib/noctalia-greeter/greeter.toml <<'EOF'
 [keyboard]
 numlock = true
 EOF
@@ -81,6 +81,7 @@ EOF
   c sudo env GREETER_USER=greetd noctalia-greeter-apply-appearance --setup-system
   c sudo systemctl enable greetd
   c sudo systemctl set-default graphical.target
+  c sudo grub2-editenv /boot/grub2/grubenv set menu_auto_hide=1
 fi
 
 if grep -q "0x10de" /sys/bus/pci/devices/*/vendor && ! rpm -q akmods &> /dev/null; then
