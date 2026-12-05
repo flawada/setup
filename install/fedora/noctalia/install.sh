@@ -86,6 +86,7 @@ c sudo systemd-tmpfiles --create noctalia-greeter.conf
 c sudo noctalia-greeter-apply-appearance --setup-system
 c sudo env GREETER_USER=greetd noctalia-greeter-apply-appearance --setup-system
 c sudo systemctl enable greetd
+c sudo systemctl set-default graphical.target
 fi
 
 if grep -q "0x10de" /sys/bus/pci/devices/*/vendor && ! rpm -q akmods &> /dev/null; then
