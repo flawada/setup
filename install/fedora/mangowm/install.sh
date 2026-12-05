@@ -29,7 +29,7 @@ if ! [[ -f "/etc/yum.repos.d/_copr:copr.fedorainfracloud.org:leloubil:wl-clip-pe
 fi
 
 if ! [[ -f "/etc/yum.repos.d/_copr:copr.fedorainfracloud.org:imput:helium.repo" ]];then
-  printc "Enabling wl-clip-persist copr-repository"
+  printc "Enabling helium copr-repository"
   c sudo dnf copr enable -y imput/helium
 fi
 

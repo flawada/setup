@@ -24,14 +24,14 @@ if ! rpm -q terra-release &>/dev/null; then
 fi
 
 if ! [[ -f "/etc/yum.repos.d/_copr:copr.fedorainfracloud.org:imput:helium.repo" ]];then
-  printc "Enabling wl-clip-persist copr-repository"
+  printc "Enabling helium copr-repository"
   c sudo dnf copr enable -y imput/helium
 fi
 
 printc "Installing noctalia packages"
 c sudo dnf in -y noctalia umbriel-nightly noctalia-greeter
 printc "Installing system basics"
-c sudo dnf in -y xfce-polkit zsh dbus-tools
+c sudo dnf in -y xfce-polkit fish dbus-tools
 printc "Installing dotfile requirements"
 c sudo dnf in -y eza tar git
 printc "Installing core apps"
@@ -46,16 +46,6 @@ printc "Downloading dotfiles"
 c curl -Lf https://raw.githubusercontent.com/flawada/setup/main/install/fedora/noctalia/files.tar -o /tmp/files.tar
 c tar -xf /tmp/files.tar --strip-components=1 -C "$HOME"
 
-if ! [[ -d "$HOME/.zsh/zsh-autosuggestions" && -d "$HOME/.zsh/zsh-syntax-highlighting" ]]; then
-  printc "Downloading zsh plugins"
-  if ! [ -d "$HOME/.zsh/zsh-autosuggestions" ]; then
-    c git clone --depth 1 https://github.com/zsh-users/zsh-autosuggestions "$HOME/.zsh/zsh-autosuggestions"
-  fi
-  if ! [ -d "$HOME/.zsh/zsh-syntax-highlighting" ]; then
-    c git clone --depth 1 https://github.com/zsh-users/zsh-syntax-highlighting "$HOME/.zsh/zsh-syntax-highlighting"
-  fi
-fi
-
 if ! command -v starship &> /dev/null; then
   printc "Installing starship"
   c curl -sS https://starship.rs/install.sh | sh -s -- -y
@@ -68,7 +58,7 @@ fi
 
 if ! [[ "$SHELL" == *"zsh"* ]]; then
   printc "Enabling zsh"
-  c sudo chsh -s "$(which zsh)" "$USER"
+  c sudo chsh -s "$(which fish)" "$USER"
 fi
 
 if ! grep -q -- "noctalia-greeter-session" /etc/greetd/config.toml &> /dev/null; then
