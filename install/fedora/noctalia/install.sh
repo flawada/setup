@@ -39,7 +39,7 @@ c sudo dnf in -y helium-bin ghostty luciole-nightly loupe helix xdg-user-dirs
 
 if ! [[ -f "$HOME/.config/user-dirs.dirs" ]]; then
   printc "Creating user directories"
-  c xdg-user-dirs-update
+  c xdg-user-dirs-update && echo done.
 fi
 
 printc "Downloading dotfiles"
@@ -51,13 +51,13 @@ if ! command -v starship &> /dev/null; then
   c curl -sS https://starship.rs/install.sh | sh -s -- -y
 fi
 
-# if ! [ -f "$HOME/Pictures/wallpaper" ]; then
+# if ! [ -f "$HOME/Pictures/wallpaper.png" ]; then
 #   printc "Downloading wallpaper"
-#   c curl -Lfo "$HOME/Pictures/wallpaper" https://w.wallhaven.cc/full/3q/wallhaven-3qggkv.png
+#   c curl -Lfo "$HOME/Pictures/wallpaper.png" https://w.wallhaven.cc/full/3q/wallhaven-3qggkv.png
 # fi
 
-if ! [[ "$SHELL" == *"zsh"* ]]; then
-  printc "Enabling zsh"
+if ! [[ "$SHELL" == *"fish"* ]]; then
+  printc "Enabling fish"
   c sudo chsh -s "$(which fish)" "$USER"
 fi
 

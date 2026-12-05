@@ -44,7 +44,7 @@ c sudo dnf in -y helium-bin ghostty loupe helix thunar thunar-archive-plugin fil
 
 if ! [[ -f "$HOME/.config/user-dirs.dirs" ]]; then
   printc "Creating user directories"
-  c xdg-user-dirs-update
+  c xdg-user-dirs-update && echo done.
 fi
 
 printc "Downloading dotfiles"
