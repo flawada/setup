@@ -76,7 +76,6 @@ EOF
   sudo tee /var/lib/noctalia-greeter/greeter.toml <<'EOF'
 [appearance]
 scheme = "Ayu"
-wallpaper = "~/.config/noctalia/wallpaper"
 
 [keyboard]
 numlock = true
