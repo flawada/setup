@@ -74,9 +74,6 @@ EOF
 # c d /var/lib/noctalia-greeter 0750 greetd greetd -
   c sudo systemd-tmpfiles --create noctalia-greeter.conf
   sudo tee /var/lib/noctalia-greeter/greeter.toml <<'EOF'
-[appearance]
-scheme = "Ayu"
-
 [keyboard]
 numlock = true
 EOF
