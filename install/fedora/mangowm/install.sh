@@ -113,7 +113,7 @@ if ! [ -d "$HOME/.themes/Graphite-Dark" ]; then
   fi
 fi
 
-if ! [ -f "$HOME/.config/mango/wallpaper.png" ]; then
+if ! [ -f "$HOME/.config/mango/wallpaper" ]; then
   printc "Downloading wallpaper"
   c curl -Lfo "$HOME/.config/mango/wallpaper" https://w.wallhaven.cc/full/3q/wallhaven-3qggkv.png
 fi
@@ -131,7 +131,7 @@ if ! grep -q -- "--login" /etc/systemd/system/getty@tty1.service.d/override.conf
   c sudo systemctl enable getty@tty1.service
 fi
 
-if grep -q "0x10de" /sys/bus/pci/devices/*/vendor && ! rpm -q akmods; then
+if grep -q "0x10de" /sys/bus/pci/devices/*/vendor && ! rpm -q akmods &> /dev/null; then
   printc "Nvidia option"
   printf "%bNvidia hardware detected. Install rpmfusion?\nNote: This will install modern drivers. Dont use if you have a legacy card.%b\n" "$BLUE" "$NC"
   while true; do

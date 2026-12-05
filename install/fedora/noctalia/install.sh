@@ -61,10 +61,10 @@ if ! command -v starship &> /dev/null; then
   c curl -sS https://starship.rs/install.sh | sh -s -- -y
 fi
 
-if ! [ -f "$HOME/.config/mango/wallpaper.png" ]; then
-  printc "Downloading wallpaper"
-  c curl -Lfo "$HOME/Pictures/wallpaper" https://w.wallhaven.cc/full/3q/wallhaven-3qggkv.png
-fi
+# if ! [ -f "$HOME/Pictures/wallpaper" ]; then
+#   printc "Downloading wallpaper"
+#   c curl -Lfo "$HOME/Pictures/wallpaper" https://w.wallhaven.cc/full/3q/wallhaven-3qggkv.png
+# fi
 
 if ! [[ "$SHELL" == *"zsh"* ]]; then
   printc "Enabling zsh"
@@ -81,14 +81,14 @@ vt = 1
 command = "/usr/bin/noctalia-greeter-session"
 user = "greetd"
 EOF
-c d /var/lib/noctalia-greeter 0750 greetd greetd -
+# c d /var/lib/noctalia-greeter 0750 greetd greetd -
 c sudo systemd-tmpfiles --create noctalia-greeter.conf
 c sudo noctalia-greeter-apply-appearance --setup-system
 c sudo env GREETER_USER=greetd noctalia-greeter-apply-appearance --setup-system
 c sudo systemctl enable greetd
 fi
 
-if grep -q "0x10de" /sys/bus/pci/devices/*/vendor && ! rpm -q akmods; then
+if grep -q "0x10de" /sys/bus/pci/devices/*/vendor && ! rpm -q akmods &> /dev/null; then
   printc "Nvidia option"
   printf "%bNvidia hardware detected. Install rpmfusion?\nNote: This will install modern drivers. Dont use if you have a legacy card.%b\n" "$BLUE" "$NC"
   while true; do
