@@ -51,9 +51,9 @@ if ! command -v starship &> /dev/null; then
   c curl -sS https://starship.rs/install.sh | sh -s -- -y
 fi
 
-if ! [ -f "$HOME/Pictures/wallpaper.png" ]; then
+if ! [ -f "$HOME/Pictures/wallpaper" ]; then
   printc "Downloading wallpaper"
-  c curl -Lfo "$HOME/.config/noctalia/wallpaper" https://w.wallhaven.cc/full/3q/wallhaven-3qggkv.png
+  c curl -Lfo "$HOME/.config/noctalia/wallpaper" https://w.wallhaven.cc/full/21/wallhaven-21oqrg.jpg
 fi
 
 if ! [[ "$SHELL" == *"fish"* ]]; then
