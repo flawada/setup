@@ -79,6 +79,7 @@ numlock = true
 EOF
   c sudo noctalia-greeter-apply-appearance --setup-system
   c sudo env GREETER_USER=greetd noctalia-greeter-apply-appearance --setup-system
+  c sudo noctalia-greeter passwordless-sync enable "$USER"
   c sudo systemctl enable greetd
   c sudo systemctl set-default graphical.target
   c sudo grub2-editenv /boot/grub2/grubenv set menu_auto_hide=1
