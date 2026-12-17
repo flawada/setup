@@ -13,4 +13,3 @@ Post-installation:
 ## Todo
 
 - config updates
-- adapt to coming setup.sh changes

@@ -17,4 +17,4 @@ bash <(curl https://raw.githubusercontent.com/flawada/setup/main/setup.sh)
 
 ## Todo
 
-- improve setup.sh install script structure for future additions
+- nothing specific planned right now

@@ -7,6 +7,6 @@ Post-installation:
 
 ## Todo
 
-- adapt to coming setup.sh changes
+- check if everything still works (been a long time since i used it)
 - full installer instead of only being able to run it after the nixos installation
 - more adjustments on installation (second DE?)
