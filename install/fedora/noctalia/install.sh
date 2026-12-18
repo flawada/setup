@@ -129,7 +129,7 @@ if $nvidia; then
     sleep 10
   done
   if ! modinfo -F version nvidia &>/dev/null; then
-    printf "%bModule build timeout out reached. Run \"sudo akmods --force\" before rebooting to ensure a successful installation.%b\n" "$RED" "$NC"
+    printf "%bModule build timeout reached. Run \"sudo akmods --force\" before rebooting to ensure a successful installation.%b\n" "$RED" "$NC"
     exit 1
   fi
 fi
