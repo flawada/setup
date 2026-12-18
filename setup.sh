@@ -2,7 +2,7 @@
 
 set -euo pipefail
 
-#COLUMS FAILSAFE
+# COLUMNS failsafe
 COLUMNS="${COLUMNS:-0}"
 
 # pipe exit
