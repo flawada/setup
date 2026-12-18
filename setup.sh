@@ -70,7 +70,7 @@ export -f printc
 clear
 
 if [[ $COLUMNS -lt 75 ]]; then
-  printf "* %bSETUP%b\n\n" "$BLUE" "$NC"
+  printf "* %bSETUP%b\n" "$BLUE" "$NC"
 else
   printf "%*s" "$(( (COLUMNS - 30) / 2 ))"
   printf "%b ▄▄▄▄ ▄▄▄▄▄ ▄▄▄▄▄▄ ▄▄ ▄▄ ▄▄▄▄ %b\n" "$BLUE" "$NC"
@@ -123,4 +123,5 @@ printc "Redirecting to install"
 if sudo -v; then
     c curl -fsS https://raw.githubusercontent.com/flawada/setup/main/install/$ID/$script/install.sh -o /tmp/install.sh
     bash /tmp/install.sh
+    rm -f /tmp/install.sh
 fi

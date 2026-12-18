@@ -5,7 +5,7 @@ set -euo pipefail
 clear
 
 if [[ $COLUMNS -lt 75 ]]; then
-  printf "* %bINSTALLATION%b\n\n" "$BLUE" "$NC"
+  printf "* %bINSTALLATION%b\n" "$BLUE" "$NC"
 else
   printf "%*s" "$(( (COLUMNS - 72) / 2 ))"
   printf "%b██ ▄▄  ▄▄ ▄▄▄▄▄▄ ▄▄▄▄ ▄▄▄▄▄▄ ▄▄▄  ▄▄    ▄▄     ▄▄▄ ▄▄▄▄▄▄ ▄▄  ▄▄▄  ▄▄  ▄▄%b\n" "$BLUE" "$NC"
@@ -18,6 +18,7 @@ fi
 printc "Downloading configuration"
 c curl -Lf https://raw.githubusercontent.com/flawada/setup/main/install/nixos/mangowm/files.tar -o /tmp/files.tar
 c tar -xf /tmp/files.tar -C /tmp
+c rm -f /tmp/files.tar
 c cp -r "/tmp/files/.nixos" "$HOME"
 c cp -r "/tmp/files/.config" "$HOME"
 

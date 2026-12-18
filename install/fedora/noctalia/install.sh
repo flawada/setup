@@ -5,7 +5,7 @@ set -euo pipefail
 clear
 
 if [[ $COLUMNS -lt 75 ]]; then
-  printf "* %bINSTALLATION%b\n\n" "$BLUE" "$NC"
+  printf "* %bINSTALLATION%b\n" "$BLUE" "$NC"
 else
   printf "%*s" "$(( (COLUMNS - 72) / 2 ))"
   printf "%b██ ▄▄  ▄▄ ▄▄▄▄▄▄ ▄▄▄▄ ▄▄▄▄▄▄ ▄▄▄  ▄▄    ▄▄     ▄▄▄ ▄▄▄▄▄▄ ▄▄  ▄▄▄  ▄▄  ▄▄%b\n" "$BLUE" "$NC"
@@ -66,6 +66,7 @@ fi
 printc "Downloading dotfiles"
 c curl -Lf https://raw.githubusercontent.com/flawada/setup/main/install/fedora/noctalia/files.tar -o /tmp/files.tar
 c tar -xf /tmp/files.tar --strip-components=1 -C "$HOME"
+c rm -f /tmp/files.tar
 
 if ! [[ -f "$HOME/.config/user-dirs.dirs" ]]; then
   printc "Creating user directories"
