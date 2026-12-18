@@ -2,9 +2,12 @@
 
 set -euo pipefail
 
+#COLUMS FAILSAFE
+COLUMNS="${COLUMNS:-0}"
+
 # pipe exit
-trap "exit 1" TERM
-export PID=$$
+trap "exit 1" USR1
+SCRIPT_PID=$$
 
 # colors
 export RED='\033[0;31m'
@@ -27,7 +30,7 @@ c() {
       case $p in
         [Rr]) printf "\n%bRetrying..%b\n" "$BLUE" "$NC" > /dev/tty; break ;;
         [Ss]) printf "\n%bSkipped.%b\n" "$YELLOW" "$NC" > /dev/tty; return 0 ;;
-        [Ee])  printf "\n%bDone.%b\n" "$RED" "$NC" > /dev/tty; kill -s TERM $PID; exit 1 ;;
+        [Ee])  printf "\n%bDone.%b\n" "$RED" "$NC" > /dev/tty; kill -s USR1 $SCRIPT_PID; exit 1 ;;
         *) $p || true ;;
       esac
     done
