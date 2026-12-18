@@ -72,7 +72,7 @@ if ! [[ -f "$HOME/.config/user-dirs.dirs" ]]; then
   c xdg-user-dirs-update && echo done.
 fi
 
-if ! [ -f "$(xdg-user-dir PICTURES)/wall1.jpeg" ]; then
+if ! [ -f "$(xdg-user-dir PICTURES)/wall1.jpg" ]; then
   printc "Downloading wallpapers"
   c curl -Lfo "$(xdg-user-dir PICTURES)/wall1.jpg" https://w.wallhaven.cc/full/21/wallhaven-21oqrg.jpg
   c curl -Lfo "$(xdg-user-dir PICTURES)/wall2.jpg" https://w.wallhaven.cc/full/po/wallhaven-pomle9.jpg
